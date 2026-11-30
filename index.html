@@ -145,7 +145,7 @@
       font-family: inherit;
       font-size: 15px;
       color: #000;
-      text-align: right;
+      text-align: left;
       padding: 0 4px;
       outline: none;
     }
@@ -460,13 +460,37 @@
   </div>
 
   <script>
-    // --- Cálculo decimal exacto sin punto flotante ---
+
+    // --- Fecha automática de Argentina (DD/MM/AAAA) editable ---
+    const fechaInput = document.getElementById('fecha');
+
+    function setFechaArgentina() {
+      const ahora = new Date();
+      // Fuerza la zona horaria de Buenos Aires sin importar la hora UTC o del dispositivo
+      const opciones = {
+        timeZone: 'America/Argentina/Buenos_Aires',
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric'
+      };
+      // 'es-AR' garantiza el orden día/mes/año
+      fechaInput.value = new Intl.DateTimeFormat('es-AR', opciones).format(ahora);
+    }
+
+    setFechaArgentina();
+        // --- Cálculo decimal exacto sin punto flotante ---
     const contribInputs = document.querySelectorAll('.contrib-input');
     const totalInput = document.getElementById('total');
 
     function parseDecimalToScaledInt(raw) {
-      if (!raw || raw === '.') return 0n;
-      const parts = raw.split('.');
+      if (!raw) return 0n;
+      // 1. Quitamos los puntos de miles antes de analizar el número
+      let clean = raw.replace(/\./g, '');
+      // 2. Cambiamos la coma decimal por punto para separar enteros y centavos
+      clean = clean.replace(',', '.');
+      if (clean === '.') return 0n;
+
+      const parts = clean.split('.');
       const whole = parts[0] ? BigInt(parts[0]) : 0n;
       const fracStr = (parts[1] || '').padEnd(2, '0').slice(0, 2);
       const frac = BigInt(fracStr);
@@ -477,17 +501,23 @@
       if (scaled === 0n) return '0';
       const whole = scaled / 100n;
       const frac = scaled % 100n;
-      if (frac === 0n) return whole.toString();
-      return `${whole.toString()}.${frac.toString().padStart(2, '0')}`;
+      
+      // BigInt soporta toLocaleString('es-AR') directamente para poner los puntos
+      const wholeFormatted = whole.toLocaleString('es-AR');
+      
+      if (frac === 0n) return wholeFormatted;
+      // Usa coma para los decimales (ej: 60.000,50)
+      return `${wholeFormatted},${frac.toString().padStart(2, '0')}`;
     }
 
     function sanitizeDecimalInput(value) {
-      let clean = value.replace(/,/g, '.').replace(/[^0-9.]/g, '');
-      const firstDot = clean.indexOf('.');
-      if (firstDot !== -1) {
-        const before = clean.slice(0, firstDot);
-        const after = clean.slice(firstDot + 1).replace(/\./g, '').slice(0, 2);
-        clean = `${before}.${after}`;
+      // Permite números y coma decimal (si escriben punto, lo pasa a coma)
+      let clean = value.replace(/\./g, ',').replace(/[^0-9,]/g, '');
+      const firstComma = clean.indexOf(',');
+      if (firstComma !== -1) {
+        const before = clean.slice(0, firstComma);
+        const after = clean.slice(firstComma + 1).replace(/,/g, '').slice(0, 2);
+        clean = `${before},${after}`;
       }
       return clean;
     }
@@ -501,6 +531,13 @@
     }
 
     contribInputs.forEach((input) => {
+      // Al hacer clic en el campo, quitamos los puntos para que sea cómodo editar
+      input.addEventListener('focus', () => {
+        if (input.value) {
+          input.value = input.value.replace(/\./g, '');
+        }
+      });
+
       input.addEventListener('input', () => {
         const sanitized = sanitizeDecimalInput(input.value);
         if (input.value !== sanitized) {
@@ -509,21 +546,15 @@
         recalculateTotal();
       });
 
+      // Al salir del campo (blur), también le da el formato lindo con puntos
       input.addEventListener('blur', () => {
         if (!input.value) return;
         const scaled = parseDecimalToScaledInt(input.value);
-        if (scaled === 0n) {
-          input.value = '';
-        } else {
-          const whole = scaled / 100n;
-          const frac = scaled % 100n;
-          input.value = frac === 0n
-            ? whole.toString()
-            : `${whole.toString()}.${frac.toString().padStart(2, '0')}`;
-        }
+        input.value = scaled === 0n ? '' : formatScaledInt(scaled);
         recalculateTotal();
       });
     });
+
 
     // --- Pad de firma táctil / mouse con conservación de trazos ---
     function initSignaturePad(canvas) {
