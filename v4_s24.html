@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RECIBO - S-24-S</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      color: #000;
+      background: #fff;
+      padding: 28px 36px;
+    }
+
+    .receipt {
+      width: 680px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    .top-header {
+      position: relative;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .doc-title {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .recibido-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      margin-bottom: 12px;
+    }
+
+    .recibido-field {
+      display: flex;
+      align-items: flex-end;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .recibido-label {
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .recibido-line {
+      flex: 1;
+      border-bottom: 1px dotted #000;
+      height: 18px;
+    }
+
+    .fecha-field {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+      width: 195px;
+      flex-shrink: 0;
+    }
+
+    .fecha-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      border-bottom: 1px dotted #000;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      color: #000;
+      padding: 0 4px 2px;
+      outline: none;
+    }
+
+    .items-section {
+      margin-bottom: 10px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      min-height: 26px;
+      margin-bottom: 4px;
+    }
+
+    .item-label {
+      padding-left: 24px;
+      flex: 1;
+    }
+
+    .blank-line {
+      flex: 1;
+      border-bottom: 1px dotted #000;
+      height: 18px;
+    }
+
+    .amount-line {
+      width: 175px;
+      border-bottom: 1px dotted #000;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .currency-wrapper {
+      width: 175px;
+      display: flex;
+      align-items: flex-end;
+      border-bottom: 1px dotted #000;
+      flex-shrink: 0;
+      padding-bottom: 2px;
+    }
+
+    .currency-symbol {
+      font-size: 15px;
+      padding-left: 4px;
+      user-select: none;
+    }
+
+    .amount-input {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: inherit;
+      font-size: 15px;
+      color: #000;
+      text-align: right;
+      padding: 0 4px;
+      outline: none;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 18px;
+      margin-top: 12px;
+      margin-bottom: 34px;
+    }
+
+    .total-label {
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .total-row .currency-symbol,
+    .total-row .amount-input {
+      font-weight: 700;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 44px;
+      margin-bottom: 16px;
+    }
+
+    .sig-box {
+      text-align: center;
+    }
+
+    .sig-line {
+      border-bottom: 1px dotted #000;
+      height: 20px;
+      margin-bottom: 4px;
+    }
+
+    .sig-caption {
+      font-size: 12.5px;
+    }
+
+    .note {
+      text-align: center;
+      font-size: 12.5px;
+      line-height: 1.3;
+      margin-bottom: 26px;
+    }
+
+    .bottom-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 14px;
+    }
+
+    .form-code {
+      font-weight: 700;
+    }
+
+    .form-code span {
+      margin-left: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="receipt">
+    <div class="top-header">
+      <div class="doc-title">RECIBO</div>
+    </div>
+
+    <div class="recibido-row">
+      <div class="recibido-field">
+        <span class="recibido-label">Recibido de:</span>
+        <span class="recibido-line"></span>
+      </div>
+      <div class="fecha-field">
+        <label for="fecha">Fecha:</label>
+        <input id="fecha" type="text" class="fecha-input" />
+      </div>
+    </div>
+
+    <div class="items-section">
+      <div class="item-row">
+        <label for="obra-mundial" class="item-label">Contribuciones – Obra mundial</label>
+        <div class="currency-wrapper">
+          <span class="currency-symbol">$</span>
+          <input id="obra-mundial" type="text" inputmode="decimal" class="amount-input contrib-input" />
+        </div>
+      </div>
+      <div class="item-row">
+        <label for="gastos-congregacion" class="item-label">Contribuciones – Gastos de la congregación</label>
+        <div class="currency-wrapper">
+          <span class="currency-symbol">$</span>
+          <input id="gastos-congregacion" type="text" inputmode="decimal" class="amount-input contrib-input" />
+        </div>
+      </div>
+      <div class="item-row">
+        <span class="blank-line"></span>
+        <span class="amount-line"></span>
+      </div>
+      <div class="item-row">
+        <span class="blank-line"></span>
+        <span class="amount-line"></span>
+      </div>
+    </div>
+
+    <div class="total-row">
+      <label for="total" class="total-label">TOTAL</label>
+      <div class="currency-wrapper">
+        <span class="currency-symbol">$</span>
+        <input id="total" type="text" class="amount-input" value="0" readonly />
+      </div>
+    </div>
+
+    <div class="signatures">
+      <div class="sig-box">
+        <div class="sig-line"></div>
+        <div class="sig-caption">Siervo de cuentas (firma y nombre legible)</div>
+      </div>
+      <div class="sig-box">
+        <div class="sig-line"></div>
+        <div class="sig-caption">Verificado por (firma y nombre legible)</div>
+      </div>
+    </div>
+
+    <div class="note">
+      Este formulario debe llenarse por duplicado.<br />
+      El siervo de cuentas recibirá el original y el dinero,<br />
+      y quien verifique el recibo entregará la copia al secretario.
+    </div>
+
+    <div class="bottom-bar">
+      <div class="form-code">S-24-S <span>10/14</span></div>
+      <div>Impreso en Brasil</div>
+    </div>
+  </div>
+
+  <script>
+    const contribInputs = document.querySelectorAll('.contrib-input');
+    const totalInput = document.getElementById('total');
+
+    // Convierte un texto decimal válido a entero escalado (x100) para aritmética decimal exacta sin float
+    function parseDecimalToScaledInt(raw) {
+      if (!raw || raw === '.') return 0n;
+      const parts = raw.split('.');
+      const whole = parts[0] ? BigInt(parts[0]) : 0n;
+      const fracStr = (parts[1] || '').padEnd(2, '0').slice(0, 2);
+      const frac = BigInt(fracStr);
+      return whole * 100n + frac;
+    }
+
+    function formatScaledInt(scaled) {
+      if (scaled === 0n) return '0';
+      const whole = scaled / 100n;
+      const frac = scaled % 100n;
+      if (frac === 0n) return whole.toString();
+      return `${whole.toString()}.${frac.toString().padStart(2, '0')}`;
+    }
+
+    function sanitizeDecimalInput(value) {
+      // Reemplaza comas por puntos y elimina todo carácter que no sea dígito o punto
+      let clean = value.replace(/,/g, '.').replace(/[^0-9.]/g, '');
+
+      // Permite un único punto decimal y hasta 2 decimales
+      const firstDot = clean.indexOf('.');
+      if (firstDot !== -1) {
+        const before = clean.slice(0, firstDot);
+        const after = clean.slice(firstDot + 1).replace(/\./g, '').slice(0, 2);
+        clean = `${before}.${after}`;
+      }
+      return clean;
+    }
+
+    function recalculateTotal() {
+      let sumScaled = 0n;
+      contribInputs.forEach((input) => {
+        sumScaled += parseDecimalToScaledInt(input.value);
+      });
+      totalInput.value = formatScaledInt(sumScaled);
+    }
+
+    contribInputs.forEach((input) => {
+      input.addEventListener('input', () => {
+        const sanitized = sanitizeDecimalInput(input.value);
+        if (input.value !== sanitized) {
+          input.value = sanitized;
+        }
+        recalculateTotal();
+      });
+
+      // Normaliza al salir del campo (ej. "150." -> "150", ".5" -> "0.50", "12.5" -> "12.50")
+      input.addEventListener('blur', () => {
+        if (!input.value) return;
+        const scaled = parseDecimalToScaledInt(input.value);
+        if (scaled === 0n) {
+          input.value = '';
+        } else {
+          const whole = scaled / 100n;
+          const frac = scaled % 100n;
+          input.value = frac === 0n
+            ? whole.toString()
+            : `${whole.toString()}.${frac.toString().padStart(2, '0')}`;
+        }
+        recalculateTotal();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REGISTRO DE TRANSACCIÓN</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 16px;
+      color: #000;
+      background: #fff;
+      padding: 28px 36px;
+    }
+
+    .form-container {
+      width: 620px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 19px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.4px;
+      margin-bottom: 14px;
+    }
+
+    .top-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .fecha-box {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .fecha-line {
+      display: inline-block;
+      width: 115px;
+      border-bottom: 1px dotted #000;
+      height: 14px;
+    }
+
+    .checks-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 48px;
+      row-gap: 6px;
+      padding-left: 18px;
+      margin-bottom: 16px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sq {
+      display: inline-block;
+      width: 11px;
+      height: 11px;
+      border: 1px solid #000;
+      flex-shrink: 0;
+    }
+
+    .items-list {
+      padding-left: 18px;
+      margin-bottom: 12px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      min-height: 24px;
+      margin-bottom: 2px;
+    }
+
+    .item-label {
+      flex: 1;
+      padding-right: 16px;
+    }
+
+    .blank-label-line {
+      flex: 1;
+      border-bottom: 1px dotted #000;
+      height: 16px;
+      margin-right: 26px;
+    }
+
+    .amount-line {
+      width: 125px;
+      border-bottom: 1px dotted #000;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: flex-end;
+      align-items: flex-end;
+      gap: 14px;
+      margin-top: 8px;
+      margin-bottom: 34px;
+      font-weight: 700;
+    }
+
+    .signatures {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 36px;
+      margin-bottom: 26px;
+    }
+
+    .sig-col {
+      text-align: center;
+    }
+
+    .sig-line {
+      border-bottom: 1px dotted #000;
+      height: 18px;
+      margin-bottom: 4px;
+    }
+
+    .sig-text {
+      font-size: 12px;
+    }
+
+    .footer-code {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .footer-code span {
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <h1>REGISTRO DE TRANSACCIÓN</h1>
+
+    <div class="top-line">
+      <span>Seleccione el tipo de transacción:</span>
+      <div class="fecha-box">
+        <span>Fecha:</span>
+        <span class="fecha-line"></span>
+      </div>
+    </div>
+
+    <div class="checks-grid">
+      <div class="check-item"><span class="sq"></span><span>Donación</span></div>
+      <div class="check-item"><span class="sq"></span><span>Pago</span></div>
+      <div class="check-item"><span class="sq"></span><span>Depósito en la caja de efectivo</span></div>
+      <div class="check-item"><span class="sq"></span><span>Adelanto de efectivo</span></div>
+    </div>
+
+    <div class="items-list">
+      <div class="item-row">
+        <span class="item-label">Donaciones (Obra mundial)</span>
+        <span class="amount-line"></span>
+      </div>
+      <div class="item-row">
+        <span class="item-label">Donaciones (Gastos de la congregación)</span>
+        <span class="amount-line"></span>
+      </div>
+      <div class="item-row">
+        <span class="blank-label-line"></span>
+        <span class="amount-line"></span>
+      </div>
+      <div class="item-row">
+        <span class="blank-label-line"></span>
+        <span class="amount-line"></span>
+      </div>
+      <div class="item-row">
+        <span class="blank-label-line"></span>
+        <span class="amount-line"></span>
+      </div>
+    </div>
+
+    <div class="total-row">
+      <span>TOTAL:</span>
+      <span class="amount-line"></span>
+    </div>
+
+    <div class="signatures">
+      <div class="sig-col">
+        <div class="sig-line"></div>
+        <div class="sig-text">(Rellenado por)</div>
+      </div>
+      <div class="sig-col">
+        <div class="sig-line"></div>
+        <div class="sig-text">(Verificado por)</div>
+      </div>
+    </div>
+
+    <div class="footer-code">S-24-S <span>5/21</span></div>
+  </div>
+</body>
+</html>
