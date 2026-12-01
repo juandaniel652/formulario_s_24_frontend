@@ -460,33 +460,29 @@
   </div>
 
   <script>
-
     // --- Fecha automática de Argentina (DD/MM/AAAA) editable ---
     const fechaInput = document.getElementById('fecha');
 
     function setFechaArgentina() {
       const ahora = new Date();
-      // Fuerza la zona horaria de Buenos Aires sin importar la hora UTC o del dispositivo
       const opciones = {
         timeZone: 'America/Argentina/Buenos_Aires',
         day: '2-digit',
         month: '2-digit',
         year: 'numeric'
       };
-      // 'es-AR' garantiza el orden día/mes/año
       fechaInput.value = new Intl.DateTimeFormat('es-AR', opciones).format(ahora);
     }
 
     setFechaArgentina();
-        // --- Cálculo decimal exacto sin punto flotante ---
+
+    // --- Cálculo decimal exacto sin punto flotante ---
     const contribInputs = document.querySelectorAll('.contrib-input');
     const totalInput = document.getElementById('total');
 
     function parseDecimalToScaledInt(raw) {
       if (!raw) return 0n;
-      // 1. Quitamos los puntos de miles antes de analizar el número
       let clean = raw.replace(/\./g, '');
-      // 2. Cambiamos la coma decimal por punto para separar enteros y centavos
       clean = clean.replace(',', '.');
       if (clean === '.') return 0n;
 
@@ -501,17 +497,12 @@
       if (scaled === 0n) return '0';
       const whole = scaled / 100n;
       const frac = scaled % 100n;
-      
-      // BigInt soporta toLocaleString('es-AR') directamente para poner los puntos
       const wholeFormatted = whole.toLocaleString('es-AR');
-      
       if (frac === 0n) return wholeFormatted;
-      // Usa coma para los decimales (ej: 60.000,50)
       return `${wholeFormatted},${frac.toString().padStart(2, '0')}`;
     }
 
     function sanitizeDecimalInput(value) {
-      // Permite números y coma decimal (si escriben punto, lo pasa a coma)
       let clean = value.replace(/\./g, ',').replace(/[^0-9,]/g, '');
       const firstComma = clean.indexOf(',');
       if (firstComma !== -1) {
@@ -531,7 +522,6 @@
     }
 
     contribInputs.forEach((input) => {
-      // Al hacer clic en el campo, quitamos los puntos para que sea cómodo editar
       input.addEventListener('focus', () => {
         if (input.value) {
           input.value = input.value.replace(/\./g, '');
@@ -546,7 +536,6 @@
         recalculateTotal();
       });
 
-      // Al salir del campo (blur), también le da el formato lindo con puntos
       input.addEventListener('blur', () => {
         if (!input.value) return;
         const scaled = parseDecimalToScaledInt(input.value);
@@ -554,7 +543,6 @@
         recalculateTotal();
       });
     });
-
 
     // --- Pad de firma táctil / mouse con conservación de trazos ---
     function initSignaturePad(canvas) {
@@ -759,8 +747,8 @@
           drawDottedLine(ctx, amtLeftX, y + 2, rightX, y + 2);
           ctx.fillText('$', amtLeftX + 4, y - 1);
           if (value !== '') {
-            ctx.textAlign = 'right';
-            ctx.fillText(value, rightX - 6, y - 1);
+            ctx.textAlign = 'left';
+            ctx.fillText(value, amtLeftX + 16, y - 1);
           }
         }
 
@@ -777,8 +765,7 @@
         drawDottedLine(ctx, amtLeftX, 262, rightX, 262);
         ctx.textAlign = 'left';
         ctx.fillText('$', amtLeftX + 4, 259);
-        ctx.textAlign = 'right';
-        ctx.fillText(totalVal, rightX - 6, 259);
+        ctx.fillText(totalVal, amtLeftX + 16, 259);
 
         // Firmas
         const sigGap = 44;
@@ -883,7 +870,7 @@
         btnShare.disabled = true;
         statusEl.textContent = 'Preparando para compartir...';
         try {
-          const blob = cachedBlob || await renderReceiptToBlob();
+          const blob = await renderReceiptToBlob();
           const fileName = buildFileName();
           const file = new File([blob], fileName, { type: 'image/png' });
           await navigator.share({
